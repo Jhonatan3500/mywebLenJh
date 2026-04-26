@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Skynet Academy - Consultas y Chat Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="consultas.css">
+</head>
+<body>
+
+<!-- Canvas fondo y partículas se crean con JS -->
+
+<div class="main-container">
+    <div class="hero">
+        <h1><i class="fas fa-headset"></i> Consultas y Soporte Tech</h1>
+        <p>¿Dudas sobre nuestros cursos? Déjanos tu mensaje o consulta nuestro chat inteligente</p>
+    </div>
+
+    <div class="consultas-grid">
+        <!-- FORMULARIO DE CONSULTA -->
+        <div class="form-card">
+            <h2><i class="fas fa-envelope"></i> Formulario de Consulta</h2>
+            <form action="https://formsubmit.co/jhontanramos756@gmail.com" method="post">
+                <div class="grupo">
+                    <label><i class="fas fa-user"></i> Nombre completo</label>
+                    <input type="text" name="nombre" placeholder="Ej: Juan Pérez" required>
+                </div>
+                <div class="grupo">
+                    <label><i class="fas fa-envelope"></i> Correo electrónico</label>
+                    <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+                </div>
+                <div class="grupo">
+                    <label><i class="fas fa-comment"></i> Consulta</label>
+                    <textarea name="consulta" rows="4" placeholder="Escribe tu pregunta sobre lenguajes, horarios, precios..." required></textarea>
+                </div>
+                <button type="submit"><i class="fas fa-paper-plane"></i> Enviar Consulta</button>
+            </form>
+        </div>
+
+        <!-- CHAT BOX DE PREGUNTAS FRECUENTES -->
+        <div class="chat-card">
+            <h2><i class="fas fa-robot"></i> Chat Tech - Preguntas Frecuentes</h2>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot">
+                    <div class="bubble">
+                        <i class="fas fa-microchip"></i> ¡Hola! Soy el asistente virtual de Skynet Academy. Selecciona una pregunta para conocer más sobre nuestras tecnologías.
+                    </div>
+                </div>
+            </div>
+            <div class="faq-buttons">
+                <button class="faq-btn" data-question="1"><i class="fab fa-java"></i> ¿Qué requisitos necesito para el curso de Java?</button>
+                <button class="faq-btn" data-question="2"><i class="fab fa-python"></i> ¿Se otorgan certificados al finalizar los cursos?</button>
+                <button class="faq-btn" data-question="3"><i class="fas fa-database"></i> ¿Cómo hago un pedido de productos tecnológicos?</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p><i class="fas fa-copyright"></i> Skynet Academy - Todos los derechos reservados 2026 | Tecnología para el futuro</p>
+</footer>
+
+</body>
+</html>

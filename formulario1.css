@@ -1,0 +1,165 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: #050b1a;
+    color: #e0f2fe;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+    padding: 2rem;
+}
+
+/* Canvas de fondo geométrico dinámico */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Canvas de partículas del mouse */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Contenedor principal */
+.Contenedor {
+    position: relative;
+    z-index: 10;
+    background: rgba(10, 25, 47, 0.7);
+    backdrop-filter: blur(16px);
+    border-radius: 48px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 650px;
+    border: 1px solid rgba(0, 255, 255, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 255, 0.3);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.Contenedor:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 50px rgba(0, 255, 255, 0.3), 0 0 30px cyan;
+    border-color: #0ff;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1.8rem;
+    background: linear-gradient(135deg, #fff, #0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px cyan;
+    letter-spacing: 2px;
+}
+
+label {
+    display: block;
+    margin-top: 1.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #bbf0ff;
+    text-shadow: 0 0 3px cyan;
+    letter-spacing: 1px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 18px;
+    background: rgba(0, 20, 40, 0.7);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    border-radius: 32px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: #e0f2fe;
+    transition: all 0.3s;
+    outline: none;
+}
+
+select[multiple] {
+    padding: 10px;
+    height: auto;
+    cursor: pointer;
+}
+
+select option {
+    background: #071a2b;
+    padding: 8px;
+    border-radius: 12px;
+}
+
+textarea {
+    resize: vertical;
+    border-radius: 24px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #0ff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+    background: rgba(0, 30, 60, 0.9);
+    transform: scale(1.01);
+}
+
+small {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 0.75rem;
+    color: #8ab3cf;
+    text-align: center;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #0066ff, #0ff);
+    border: none;
+    border-radius: 40px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #050b1a;
+    cursor: pointer;
+    transition: 0.3s;
+    letter-spacing: 2px;
+    box-shadow: 0 0 10px cyan;
+    margin-top: 2rem;
+}
+
+button:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 25px cyan, 0 5px 15px rgba(0, 255, 255, 0.4);
+    background: linear-gradient(90deg, #0ff, #0066ff);
+    letter-spacing: 4px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+    .Contenedor {
+        padding: 1.5rem;
+    }
+    h2 {
+        font-size: 1.6rem;
+    }
+}

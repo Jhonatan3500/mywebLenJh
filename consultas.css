@@ -1,0 +1,247 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background: #050b1a;
+            color: #e0f2fe;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas de fondo geométrico */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Canvas de partículas */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Contenido principal */
+        .main-container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            border-radius: 48px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #fff, #0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px cyan;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        /* Grid de dos columnas */
+        .consultas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        /* ========== FORMULARIO ========== */
+        .form-card, .chat-card {
+            background: rgba(10, 25, 47, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 40px;
+            padding: 2rem;
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            transition: transform 0.4s, box-shadow 0.4s;
+        }
+        .form-card:hover, .chat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.2), 0 0 20px cyan;
+            border-color: #0ff;
+        }
+
+        .form-card h2, .chat-card h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #fff, #0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .grupo {
+            margin-bottom: 1.2rem;
+        }
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #bbf0ff;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px 18px;
+            background: rgba(0, 20, 40, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            border-radius: 28px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+            color: #e0f2fe;
+            transition: 0.3s;
+            outline: none;
+        }
+        input:focus, textarea:focus {
+            border-color: #0ff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+            background: rgba(0, 30, 60, 0.9);
+        }
+        textarea {
+            resize: vertical;
+            border-radius: 24px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #0066ff, #0ff);
+            border: none;
+            border-radius: 40px;
+            font-family: 'Orbitron', monospace;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #050b1a;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 0.5rem;
+            letter-spacing: 1px;
+        }
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 20px cyan;
+            letter-spacing: 3px;
+        }
+
+        /* ========== CHAT BOX ========== */
+        .chat-messages {
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 28px;
+            padding: 1rem;
+            height: 280px;
+            overflow-y: auto;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        .message {
+            margin-bottom: 1rem;
+            animation: fadeIn 0.3s ease;
+        }
+        .message.user {
+            text-align: right;
+        }
+        .message.bot {
+            text-align: left;
+        }
+        .message .bubble {
+            display: inline-block;
+            padding: 10px 16px;
+            border-radius: 20px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        .message.user .bubble {
+            background: linear-gradient(135deg, #0ff, #0066ff);
+            color: #050b1a;
+            border-top-right-radius: 4px;
+        }
+        .message.bot .bubble {
+            background: rgba(0, 255, 255, 0.2);
+            border: 1px solid cyan;
+            color: #bbf0ff;
+            border-top-left-radius: 4px;
+        }
+        .faq-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .faq-btn {
+            background: rgba(0, 20, 40, 0.8);
+            border: 1px solid cyan;
+            border-radius: 40px;
+            padding: 10px 15px;
+            text-align: left;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+            color: #0ff;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .faq-btn i {
+            font-size: 1.2rem;
+        }
+        .faq-btn:hover {
+            background: rgba(0, 255, 255, 0.2);
+            transform: translateX(8px);
+            box-shadow: 0 0 10px cyan;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid cyan;
+        }
+        .footer p {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 900px) {
+            .consultas-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }

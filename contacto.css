@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background-color: #050b1a;
+    color: #e0f2fe;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Canvas de fondo geométrico dinámico */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Canvas de partículas del mouse */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Contenedor principal del formulario */
+.contenedor {
+    position: relative;
+    z-index: 10;
+    background: rgba(10, 25, 47, 0.7);
+    backdrop-filter: blur(16px);
+    border-radius: 48px;
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 600px;
+    margin: 2rem auto;
+    border: 1px solid rgba(0, 255, 255, 0.5);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 255, 255, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contenedor:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0, 255, 255, 0.3), 0 0 30px cyan;
+    border-color: #0ff;
+}
+
+.contenedor h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #fff, #0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 12px cyan;
+    letter-spacing: 2px;
+}
+
+.grupo {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #bbf0ff;
+    text-shadow: 0 0 3px cyan;
+}
+
+input {
+    width: 100%;
+    padding: 12px 18px;
+    background: rgba(0, 20, 40, 0.7);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    border-radius: 28px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1rem;
+    color: #e0f2fe;
+    transition: all 0.3s;
+    outline: none;
+}
+
+input:focus {
+    border-color: #0ff;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+    background: rgba(0, 30, 60, 0.9);
+    transform: scale(1.01);
+}
+
+input::placeholder {
+    color: #6c8db0;
+    font-family: 'Orbitron', monospace;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, #0066ff, #0ff);
+    border: none;
+    border-radius: 40px;
+    font-family: 'Orbitron', monospace;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #050b1a;
+    cursor: pointer;
+    transition: 0.3s;
+    letter-spacing: 2px;
+    box-shadow: 0 0 10px cyan;
+    margin-top: 1rem;
+}
+
+button:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 25px cyan, 0 5px 15px rgba(0, 255, 255, 0.4);
+    background: linear-gradient(90deg, #0ff, #0066ff);
+    letter-spacing: 4px;
+}
+
+/* Footer con redes sociales */
+footer {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+    margin-top: 2rem;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid cyan;
+}
+
+.redes a {
+    color: #0ff;
+    font-size: 2rem;
+    margin: 0 15px;
+    transition: 0.3s;
+    display: inline-block;
+    text-shadow: 0 0 5px cyan;
+}
+
+.redes a:hover {
+    transform: translateY(-8px) scale(1.2);
+    text-shadow: 0 0 20px cyan;
+    color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 1.5rem;
+    }
+    .contenedor h2 {
+        font-size: 1.6rem;
+    }
+    button {
+        font-size: 1rem;
+    }
+}

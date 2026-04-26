@@ -1,0 +1,310 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: #050b1a;
+    color: #e0f2fe;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Canvas de fondo geométrico dinámico */
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Canvas de partículas del mouse */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Contenido principal por encima de los canvas */
+.hero, .main-content, .footer {
+    position: relative;
+    z-index: 10;
+}
+
+/* ========== HERO ========== */
+.hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    margin-bottom: 2rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 900;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-title i {
+    color: #0ff;
+    text-shadow: 0 0 20px cyan;
+    margin-right: 15px;
+}
+
+.hero-title span {
+    background: linear-gradient(135deg, #fff, #0ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-title .highlight {
+    background: linear-gradient(135deg, #0ff, #ff00cc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 10px rgba(0,255,255,0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px cyan;
+    color: #bbf0ff;
+}
+
+/* ========== SECCIONES ========== */
+.main-content {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.section {
+    margin-bottom: 2rem;
+}
+
+/* Tarjetas (cards) estilo vidrio */
+.card {
+    background: rgba(10, 25, 47, 0.7);
+    backdrop-filter: blur(16px);
+    border-radius: 48px;
+    border: 1px solid rgba(0, 255, 255, 0.4);
+    overflow: hidden;
+    transition: transform 0.4s, box-shadow 0.4s;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 45px rgba(0, 255, 255, 0.2), 0 0 20px cyan;
+    border-color: #0ff;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 2rem 1rem 2rem;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    background: rgba(0, 255, 255, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid cyan;
+    box-shadow: 0 0 15px cyan;
+}
+
+.icon-circle i {
+    font-size: 2.5rem;
+    color: #0ff;
+}
+
+.card-header h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+.card-header h2 span {
+    background: linear-gradient(135deg, #0ff, #fff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.card-content {
+    padding: 2rem;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+}
+
+.text-column p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: #d0eaff;
+}
+
+/* Metas y valores */
+.goals, .values {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.goal-item, .value-item {
+    flex: 1;
+    background: rgba(0, 20, 40, 0.6);
+    border-radius: 24px;
+    padding: 1.2rem;
+    text-align: center;
+    transition: 0.3s;
+    border: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.goal-item:hover, .value-item:hover {
+    transform: translateY(-5px);
+    border-color: cyan;
+    box-shadow: 0 0 15px rgba(0,255,255,0.3);
+    background: rgba(0, 30, 60, 0.8);
+}
+
+.goal-item i, .value-item i {
+    font-size: 2rem;
+    color: #0ff;
+    margin-bottom: 0.5rem;
+}
+
+.goal-item h4, .value-item h4 {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+    color: #fff;
+}
+
+.goal-item p, .value-item p {
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* Columna visual (iconos grandes) */
+.visual-column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vision-visual, .mission-visual {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 255, 255, 0.05);
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.vision-visual i, .mission-visual i {
+    color: #0ff;
+    filter: drop-shadow(0 0 15px cyan);
+    transition: 0.3s;
+}
+
+.vision-visual:hover, .mission-visual:hover {
+    transform: scale(1.05);
+    background: rgba(0, 255, 255, 0.15);
+    box-shadow: 0 0 30px cyan;
+}
+
+.visual-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,255,255,0.3) 0%, transparent 70%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* ========== FOOTER ========== */
+.footer {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid cyan;
+    margin-top: 3rem;
+}
+
+.footer p {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+.footer i {
+    color: #0ff;
+    margin-right: 5px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+    .hero-title {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+    .card-header h2 {
+        font-size: 1.6rem;
+    }
+    .icon-circle {
+        width: 50px;
+        height: 50px;
+    }
+    .icon-circle i {
+        font-size: 1.8rem;
+    }
+    .goals, .values {
+        flex-direction: column;
+    }
+}

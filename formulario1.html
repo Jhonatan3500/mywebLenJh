@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="formulario1.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="Contenedor">
+        <h2><u>¡Escoge tu horaro!</u></h2>
+        <form action="https://formsubmit.c/jhontanramos756@gmail.com" method="post"></form>
+         <label for="nombre">Nombre del cliente</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre", required="ingresar texto">
+
+            <label for="apellido">Escribe apellidos:</label>
+            <input type="text" id="apellido" name="apellido" placeholder="Ingrese sus apellidos", required>
+
+            <label for="orario">Seleciona el orario:</label>
+            <select name="orario" id="orario" multiple required size="3">
+                <option value="Mañana">Mañana</option>
+                <option value="Tarde">Tarde</option>
+                <option value="Noche">Noche</option>
+            </select>
+            <label for="curso">Selecciona un curso:</label>
+            <select type="text" id="curso" multiple required size="5">
+                <option value="java">Java</option>
+                <option value="python">Python</option>
+                <option value="html">HTML</option>
+                <option value="java script">Java Script</option>
+                <option value="PHP">PHP</option>
+                <option value="C++">C++</option>
+                <option value="Rust">Rust</option>
+                <option value="C#">C#</option>
+                <option value="TypeScript">TypeScript</option>
+                <option value="Go">Go</option>
+
+            </select>
+            <small>Selecione CTR para seleccionar uno o mas cursos</small>
+            <label for="sugerencias"> Añade una sugerencia</label>
+            <textarea for="segerencias" name="sugerencias" placeholder="Ingrese una sugerencia" rows="10"></textarea>
+
+            <button type="submit">Enviar</button>
+    </div>
+    <script src="formulario1.js"></script>
+    
+</body>
+</html>

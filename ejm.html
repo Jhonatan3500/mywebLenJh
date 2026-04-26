@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Skynet Academy - Tecnologías del Futuro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librería para generar QR -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Orbitron', monospace;
+            background-color: #050b1a;
+            color: #e0f2fe;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Canvas de fondo geométrico dinámico */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Canvas de partículas del mouse */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* CONTENIDO PRINCIPAL (por encima de los canvas) */
+        .navbar, .hero, .main-content, .slider-wrapper, .footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ========== NAVBAR CENTRADO ========== */
+        .navbar {
+            background: rgba(5, 15, 30, 0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 2rem;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #0ff, #2a6fdb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px #0ff8;
+        }
+
+        .logo i {
+            color: #0ff;
+            margin-right: 10px;
+        }
+
+        /* Menú principal centrado */
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #bbf0ff;
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #0ff;
+            box-shadow: 0 0 8px cyan;
+            transition: 0.3s;
+        }
+
+        .nav-menu a:hover::before {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: #0ff;
+            text-shadow: 0 0 5px cyan;
+        }
+
+        /* Submenú centrado */
+        .nav-menu li {
+            position: relative;
+        }
+
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(10, 20, 40, 0.95);
+            backdrop-filter: blur(20px);
+            list-style: none;
+            padding: 0.8rem 0;
+            border-radius: 16px;
+            border: 1px solid cyan;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 15px rgba(0,255,255,0.3);
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: 0.3s ease;
+            z-index: 30;
+        }
+
+        .nav-menu li:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .submenu li {
+            padding: 0.5rem 1.2rem;
+        }
+
+        .submenu a {
+            display: block;
+            white-space: nowrap;
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #ffffff, #0ff, #0066ff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: textShine 3s linear infinite;
+            text-shadow: 0 0 20px cyan;
+        }
+
+        @keyframes textShine {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 2rem;
+            letter-spacing: 6px;
+            text-shadow: 0 0 15px #0ff;
+            margin-top: 1rem;
+        }
+
+        /* ========== TARJETAS ========== */
+        .main-content {
+            padding: 4rem 2rem;
+        }
+
+        .padre {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hijo {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+
+        .nieto {
+            background: rgba(10, 25, 47, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 2rem 1.5rem;
+            flex: 1 1 300px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+            transform-style: preserve-3d;
+            overflow: hidden;
+        }
+
+        .nieto:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #0ff;
+            box-shadow: 0 20px 40px rgba(0, 255, 255, 0.3), 0 0 20px rgba(0,255,255,0.5);
+        }
+
+        .card-icon i {
+            font-size: 3.5rem;
+            color: #0ff;
+            text-shadow: 0 0 12px cyan;
+        }
+
+        .image-container img {
+            width: 100px;
+            margin: 1rem auto;
+            display: block;
+            filter: drop-shadow(0 0 8px cyan);
+        }
+
+        .card-text strong {
+            color: #0ff;
+        }
+
+        /* ========== SLIDER ========== */
+        .slider-wrapper {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 2rem;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 40px;
+        }
+
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 420px;
+            overflow: hidden;
+            border-radius: 30px;
+            border: 1px solid #0ff;
+            box-shadow: 0 0 30px rgba(0,255,255,0.3);
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #050b1a;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            display: block;
+        }
+
+        .slide.activo {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .dots-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: #2a6fdb;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid cyan;
+        }
+
+        .dot.activo {
+            background: #0ff;
+            box-shadow: 0 0 12px cyan;
+            transform: scale(1.4);
+        }
+
+        .controles button {
+            background: rgba(0,0,0,0.7);
+            border: 1px solid cyan;
+            color: cyan;
+            font-size: 2rem;
+            padding: 0.3rem 1.2rem;
+            margin: 0 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .controles button:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 20px cyan;
+        }
+
+        /* ========== FOOTER CON QR Y REDES ========== */
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid cyan;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+
+        .footer-info p {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .redes {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .redes a {
+            color: #0ff;
+            font-size: 1.8rem;
+            transition: 0.3s;
+        }
+
+        .redes a:hover {
+            transform: translateY(-5px) scale(1.2);
+            text-shadow: 0 0 15px cyan;
+        }
+
+        .qr-container {
+            text-align: center;
+        }
+
+        .qr-container p {
+            font-size: 0.7rem;
+            margin-bottom: 5px;
+            color: #0ff;
+        }
+
+        #qrcode {
+            background: white;
+            padding: 5px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px cyan;
+            width: 70px;
+            height: 70px;
+            display: inline-block;
+        }
+        #qrcode img {
+            width: 100% !important;
+            height: auto !important;
+        }
+
+        @media (max-width: 800px) {
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+            .nav-menu { gap: 1rem; }
+            .slider { height: 250px; }
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Canvas fondo y partículas se crean con JS -->
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-brain"></i> SKYNET ACADEMY
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="qsomos.html">Quienes somos</a></li>
+            <li>
+                <a href="#">Compras y Consultas</a>
+                <ul class="submenu">
+                    <li><a href="contacto.html">Contactos</a></li>
+                    <li><a href="Pedidos.html">Pedidos</a></li>
+                    <li><a href="formulario1.html">Formulario1</a></li>
+                    <li><a href="formulario2.html">Formulario2</a></li>
+                </ul>
+            </li>
+            <li><a href="vision.html">Visión y Misión</a></li>
+            <li><a href="consultas.html">Consultas</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero" id="inicio">
+    <div class="hero-content">
+        <h1 class="hero-title">Tecnologías del Futuro</h1>
+        <p class="hero-subtitle">Java • Python • MySQL</p>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="padre">
+        <div class="hijo">
+            <!-- Java -->
+            <div class="nieto java-card">
+                <div class="card-icon"><i class="fab fa-java"></i></div>
+                <h2>Lenguaje Java</h2>
+                <div class="image-container"><img src="https://c8.alamy.com/comp/2CFJA0C/java-programming-2CFJA0C.jpg" alt="Logo Java" loading="lazy"></div>
+                <div class="card-text">
+                    <p><strong>Orientado a objetos:</strong> basado en clases, objetos, herencia, encapsulación y polimorfismo.</p>
+                    <p><strong>Clase y objeto:</strong> una clase define la estructura y comportamiento; un objeto es una instancia.</p>
+                    <p><strong>Paquetes e interfaces:</strong> organizan el código y definen contratos de comportamiento.</p>
+                    <p><strong>Sintaxis básica:</strong> System.out.println(), variables tipadas y comentarios.</p>
+                </div>
+            </div>
+
+            <!-- Python -->
+            <div class="nieto python-card">
+                <div class="card-icon"><i class="fab fa-python"></i></div>
+                <h2>Lenguaje Python</h2>
+                <div class="image-container"><img src="https://i.etsystatic.com/15916583/r/il/a6c24f/4163139624/il_794xN.4163139624_b1va.jpg" alt="Logo Python" loading="lazy"></div>
+                <div class="card-text">
+                    <p><strong>Interpretado y dinámico:</strong> sin compilación, variables sin tipo explícito.</p>
+                    <p><strong>Sintaxis sencilla:</strong> basada en indentación para bloques de código.</p>
+                    <p><strong>Estructuras:</strong> listas, diccionarios, tuplas, condicionales y bucles.</p>
+                    <p><strong>Funciones:</strong> def e import para librerías.</p>
+                </div>
+            </div>
+
+            <!-- MySQL -->
+            <div class="nieto mysql-card">
+                <div class="card-icon"><i class="fas fa-database"></i></div>
+                <h2>Administrador de Base de Datos</h2>
+                <div class="image-container"><img src="https://tse2.mm.bing.net/th/id/OIP.PlMhv73H9VlWje06tBFtRgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo MySQL" loading="lazy"></div>
+                <div class="card-text">
+                    <p><strong>RDBMS relacional:</strong> organiza datos en tablas relacionadas.</p>
+                    <p><strong>Consultas SQL:</strong> SELECT, INSERT, UPDATE, DELETE.</p>
+                    <p><strong>Integridad:</strong> llaves primarias y foráneas.</p>
+                    <p><strong>Popularidad:</strong> usado en Facebook, Netflix, WordPress.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="slider-wrapper">
+    <h2>Galería Skynet Academy</h2>
+    <div class="slider" onmouseenter="pausar()" onmouseleave="reanudar()">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.TSnyR1HzsdP0Gy8z560VZwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Slide 1" class="slide activo">
+        <img src="https://cdn.mos.cms.futurecdn.net/tNudfSZzcGucqDFMP7nXMS.jpg" alt="Slide 2" class="slide">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.oZlbvOmXgPef573e-_0ySQHaDh?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Slide 3" class="slide">
+        <img src="https://vectorseek.com/wp-content/uploads/2023/04/C-plus-plus-Logo-Vector.jpg" alt="Slide 4" class="slide">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.REA_HuzmfIkqDGpnkdpa1AHaD_?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Slide 5" class="slide">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.712nG2KfdR4TWeU7R6-tQwHaD4?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Slide 7" class="slide">
+        <img src="https://i1.sndcdn.com/artworks-5YhdK2Ar7IBCEhBs-dnbaew-t500x500.jpg" alt="Slide 8" class="slide">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.FJzgTKhurjzTeqWpYl6t6QHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Slide 9" class="slide">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.lDTWaJ0jd6hXqjnsA_Xz-QHaE5?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Slide 10" class="slide">
+        <img src="https://tse2.mm.bing.net/th/id/OIP.KlVqpRHFiti7AkzUrwclAgHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Slide 6" class="slide">
+    </div>
+    <div id="dotsContainer" class="dots-container"></div>
+    <div class="controles">
+        <button onclick="retroceder()" title="Anterior">❮</button>
+        <button onclick="avanzar()" title="Siguiente">❯</button>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-info">
+            <p><i class="fas fa-copyright"></i> Todos los Derechos Reservados 2026</p>
+            <p style="font-size: 0.7rem;">Skynet Academy - Tecnología del futuro</p>
+        </div>
+        <div class="redes">
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="qr-container">
+            <p>Escanea para más info</p>
+            <div id="qrcode"></div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ===================== 1. FONDO GEOMÉTRICO DINÁMICO =====================
+    const bgCanvas = document.createElement('canvas');
+    bgCanvas.id = 'bg-canvas';
+    document.body.prepend(bgCanvas);
+    const ctx = bgCanvas.getContext('2d');
+
+    let width, height;
+    let time = 0;
+    let nodes = [];
+    const NODE_COUNT = 60;
+
+    function initBgCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        bgCanvas.width = width;
+        bgCanvas.height = height;
+        nodes = [];
+        for (let i = 0; i < NODE_COUNT; i++) {
+            nodes.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: 2 + Math.random() * 3,
+                speedX: (Math.random() - 0.5) * 0.5,
+                speedY: (Math.random() - 0.5) * 0.5,
+            });
+        }
+    }
+
+    function drawGeometric() {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = '#030614';
+        ctx.fillRect(0, 0, width, height);
+        
+        for (let n of nodes) {
+            n.x += n.speedX;
+            n.y += n.speedY;
+            if (n.x < -20) n.x = width + 20;
+            if (n.x > width + 20) n.x = -20;
+            if (n.y < -20) n.y = height + 20;
+            if (n.y > height + 20) n.y = -20;
+            
+            ctx.beginPath();
+            ctx.arc(n.x, n.y, n.radius + Math.sin(time + n.x) * 1.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(0, 200, 255, 0.8)`;
+            ctx.fill();
+            ctx.shadowBlur = 12;
+            ctx.shadowColor = '#0ff';
+        }
+        // Conexiones
+        for (let i = 0; i < nodes.length; i++) {
+            for (let j = i + 1; j < nodes.length; j++) {
+                let dx = nodes[i].x - nodes[j].x;
+                let dy = nodes[i].y - nodes[j].y;
+                let dist = Math.hypot(dx, dy);
+                if (dist < 140) {
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x, nodes[i].y);
+                    ctx.lineTo(nodes[j].x, nodes[j].y);
+                    ctx.strokeStyle = `rgba(0, 200, 255, ${0.2 * (1 - dist / 140)})`;
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+                }
+            }
+        }
+        // Polígonos flotantes
+        for (let ang = 0; ang < Math.PI * 2; ang += Math.PI / 8) {
+            let x1 = width / 2 + Math.sin(time * 0.5 + ang) * 150;
+            let y1 = height / 2 + Math.cos(time * 0.3 + ang) * 100;
+            ctx.beginPath();
+            ctx.arc(x1, y1, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#0ff7';
+            ctx.fill();
+        }
+        time += 0.02;
+        requestAnimationFrame(drawGeometric);
+    }
+
+    window.addEventListener('resize', () => {
+        initBgCanvas();
+    });
+    initBgCanvas();
+    drawGeometric();
+
+    // ===================== 2. PARTÍCULAS CON EL MOUSE =====================
+    const particleCanvas = document.createElement('canvas');
+    particleCanvas.id = 'particle-canvas';
+    document.body.appendChild(particleCanvas);
+    const pCtx = particleCanvas.getContext('2d');
+    let particles = [];
+
+    function resizeParticleCanvas() {
+        particleCanvas.width = window.innerWidth;
+        particleCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeParticleCanvas);
+    resizeParticleCanvas();
+
+    class Particle {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            this.size = Math.random() * 5 + 2;
+            this.speedX = (Math.random() - 0.5) * 2.2;
+            this.speedY = (Math.random() - 0.5) * 2.2;
+            this.life = 1.0;
+            this.color = `hsl(${180 + Math.random() * 60}, 100%, 60%)`;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            this.life -= 0.025;
+            this.size *= 0.99;
+            return this.life > 0;
+        }
+        draw() {
+            pCtx.globalAlpha = this.life * 0.8;
+            pCtx.beginPath();
+            pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            pCtx.fillStyle = this.color;
+            pCtx.fill();
+            pCtx.shadowBlur = 8;
+            pCtx.shadowColor = '#0ff';
+        }
+    }
+
+    function addParticles(e) {
+        for (let i = 0; i < 6; i++) {
+            particles.push(new Particle(e.clientX + (Math.random() - 0.5) * 14, e.clientY + (Math.random() - 0.5) * 14));
+        }
+    }
+    document.addEventListener('mousemove', addParticles);
+
+    function animateParticles() {
+        pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+        for (let i = 0; i < particles.length; i++) {
+            let alive = particles[i].update();
+            particles[i].draw();
+            if (!alive) {
+                particles.splice(i, 1);
+                i--;
+            }
+        }
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // ===================== 3. EFECTO PARALLAX EN TARJETAS Y HERO =====================
+    const parallaxElements = document.querySelectorAll('.nieto, .hero-content');
+    parallaxElements.forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+            el.style.transform = `perspective(1000px) rotateY(${x * 12}deg) rotateX(${y * -12}deg) translateZ(10px)`;
+        });
+        el.addEventListener('mouseleave', () => {
+            el.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(0px)';
+        });
+    });
+
+    // Cambio de color en tarjetas
+    document.querySelectorAll('.nieto').forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            card.style.borderImage = 'linear-gradient(45deg, #0ff, #ff00cc) 1';
+            card.style.boxShadow = '0 0 35px cyan';
+        });
+        card.addEventListener('mouseleave', () => {
+            card.style.borderImage = '';
+            card.style.boxShadow = '';
+        });
+    });
+
+    // ===================== 4. SLIDER =====================
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dotsContainer');
+    let currentIndex = 0;
+    let intervalId;
+    let isPaused = false;
+
+    function createDots() {
+        if (!dotsContainer) return;
+        dotsContainer.innerHTML = '';
+        slides.forEach((_, i) => {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === currentIndex) dot.classList.add('activo');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+    }
+
+    function updateDots() {
+        document.querySelectorAll('.dot').forEach((dot, idx) => {
+            if (idx === currentIndex) dot.classList.add('activo');
+            else dot.classList.remove('activo');
+        });
+    }
+
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('activo');
+            if (i === index) slide.classList.add('activo');
+        });
+        currentIndex = index;
+        updateDots();
+    }
+
+    window.avanzar = function() {
+        let newIndex = (currentIndex + 1) % slides.length;
+        showSlide(newIndex);
+        resetAutoPlay();
+    };
+
+    window.retroceder = function() {
+        let newIndex = (currentIndex - 1 + slides.length) % slides.length;
+        showSlide(newIndex);
+        resetAutoPlay();
+    };
+
+    function goToSlide(idx) {
+        if (idx >= 0 && idx < slides.length) showSlide(idx);
+        resetAutoPlay();
+    }
+
+    function startAutoPlay() {
+        if (intervalId) clearInterval(intervalId);
+        intervalId = setInterval(() => {
+            if (!isPaused) window.avanzar();
+        }, 4500);
+    }
+
+    window.pausar = function() { isPaused = true; };
+    window.reanudar = function() { isPaused = false; };
+
+    function resetAutoPlay() {
+        if (intervalId) clearInterval(intervalId);
+        startAutoPlay();
+    }
+
+    createDots();
+    startAutoPlay();
+
+    // ===================== 5. GENERAR CÓDIGO QR =====================
+    // El QR apunta a la URL actual (puedes cambiarla por la que quieras)
+    const qrUrl = window.location.href;
+    new QRCode(document.getElementById("qrcode"), {
+        text: qrUrl,
+        width: 70,
+        height: 70,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.H
+    });
+</script>
+</body>
+</html>

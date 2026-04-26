@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Skynet Academy - Tecnologías del Futuro</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Librería para generar QR -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+</head>
+<body>
+
+<!-- Canvas fondo y partículas se crean con JS -->
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <i class="fas fa-brain"></i> SKYNET ACADEMY
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="qsomos.html">Quienes somos</a></li>
+            <li>
+                <a href="#">Compras y Consultas</a>
+                <ul class="submenu">
+                    <li><a href="contacto.html">Contactos</a></li>
+                    <li><a href="Pedidos.html">Pedidos</a></li>
+                    <li><a href="formulario1.html">Formulario1</a></li>
+                    <li><a href="formulario2.html">Formulario2</a></li>
+                </ul>
+            </li>
+            <li><a href="vision.html">Visión y Misión</a></li>
+            <li><a href="consultas.html">Consultas</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="hero" id="inicio">
+    <div class="hero-content">
+        <h1 class="hero-title">Tecnologías del Futuro</h1>
+        <p class="hero-subtitle">Java • Python • MySQL</p>
+    </div>
+</header>
+
+<main class="main-content">
+    <div class="padre">
+        <div class="hijo">
+            <!-- Java -->
+            <div class="nieto java-card">
+                <div class="card-icon"><i class="fab fa-java"></i></div>
+                <h2>Lenguaje Java</h2>
+                <div class="image-container"><img src="https://c8.alamy.com/comp/2CFJA0C/java-programming-2CFJA0C.jpg" alt="Logo Java" loading="lazy"></div>
+                <div class="card-text">
+                    <p><strong>Orientado a objetos:</strong> basado en clases, objetos, herencia, encapsulación y polimorfismo.</p>
+                    <p><strong>Clase y objeto:</strong> una clase define la estructura y comportamiento; un objeto es una instancia.</p>
+                    <p><strong>Paquetes e interfaces:</strong> organizan el código y definen contratos de comportamiento.</p>
+                    <p><strong>Sintaxis básica:</strong> System.out.println(), variables tipadas y comentarios.</p>
+                </div>
+            </div>
+
+            <!-- Python -->
+            <div class="nieto python-card">
+                <div class="card-icon"><i class="fab fa-python"></i></div>
+                <h2>Lenguaje Python</h2>
+                <div class="image-container"><img src="https://i.etsystatic.com/15916583/r/il/a6c24f/4163139624/il_794xN.4163139624_b1va.jpg" alt="Logo Python" loading="lazy"></div>
+                <div class="card-text">
+                    <p><strong>Interpretado y dinámico:</strong> sin compilación, variables sin tipo explícito.</p>
+                    <p><strong>Sintaxis sencilla:</strong> basada en indentación para bloques de código.</p>
+                    <p><strong>Estructuras:</strong> listas, diccionarios, tuplas, condicionales y bucles.</p>
+                    <p><strong>Funciones:</strong> def e import para librerías.</p>
+                </div>
+            </div>
+
+            <!-- MySQL -->
+            <div class="nieto mysql-card">
+                <div class="card-icon"><i class="fas fa-database"></i></div>
+                <h2>Administrador de Base de Datos</h2>
+                <div class="image-container"><img src="https://tse2.mm.bing.net/th/id/OIP.PlMhv73H9VlWje06tBFtRgAAAA?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Logo MySQL" loading="lazy"></div>
+                <div class="card-text">
+                    <p><strong>RDBMS relacional:</strong> organiza datos en tablas relacionadas.</p>
+                    <p><strong>Consultas SQL:</strong> SELECT, INSERT, UPDATE, DELETE.</p>
+                    <p><strong>Integridad:</strong> llaves primarias y foráneas.</p>
+                    <p><strong>Popularidad:</strong> usado en Facebook, Netflix, WordPress.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<div class="slider-wrapper">
+    <h2>Galería Skynet Academy</h2>
+    <div class="slider" onmouseenter="pausar()" onmouseleave="reanudar()">
+            <img src="imagenes/via.webp" alt="Slide 1" class="slide activo">
+            <img src="imagenes/gargantua.avif"  alt="Slide 2" class="slide">
+            <img src="imagenes/Planeta-tierra.jpg" alt="Slide 3" class="slide">
+            <img src="imagenes/dino.jpg"  alt="Slide 4" class="slide">
+            <img src="imagenes/sk.jpg" alt="Slide 5" class="slide">
+            <img src="imagenes/futu.webp" alt="Slide 7" class="slide">
+    </div>
+    <div id="dotsContainer" class="dots-container"></div>
+    <div class="controles">
+        <button onclick="retroceder()" title="Anterior">❮</button>
+        <button onclick="avanzar()" title="Siguiente">❯</button>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-info">
+            <p><i class="fas fa-copyright"></i> Todos los Derechos Reservados 2026</p>
+            <p style="font-size: 0.7rem;">Skynet Academy - Tecnología del futuro</p>
+        </div>
+        <div class="redes">
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-youtube"></i></a>
+        </div>
+        <div class="qr-container">
+            <p>Escanea para más info</p>
+            <div id="qrcode"></div>
+        </div>
+    </div>
+</footer>
+<script src="index.js"></script>
+
+</body>
+</html>
